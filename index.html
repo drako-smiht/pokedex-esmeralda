@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07140F" />
+    <meta name="description" content="Explora la Pokédex nacional, compara tipos y consulta estadísticas Pokémon." />
+    <title>Pokédex Esmeralda | Archivo Nacional</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script src="./js/shared.js" defer></script>
+    <script src="./js/app.js" defer></script>
+  </head>
+  <body data-page="catalog">
+    <div class="sky-texture" aria-hidden="true"></div>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html" aria-label="Pokédex Esmeralda, inicio">
+          <img class="brand-rayquaza" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/384.png" data-rayquaza-normal="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/384.png" data-rayquaza-shiny="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/384.png" alt="" />
+          <span class="brand-copy"><strong>Pokédex Esmeralda</strong><span>ARCHIVO NACIONAL</span></span>
+        </a>
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a href="./index.html" aria-current="page">Pokédex</a>
+          <a href="./competitiva.html">Competitiva</a>
+          <a href="./tipos.html">Tipos</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" title="Cambiar a Rayquaza shiny">
+          <span class="theme-toggle-icon" aria-hidden="true">◐</span><span id="theme-toggle-label" class="theme-toggle-label">RAYQUAZA NORMAL</span>
+        </button>
+        <div class="topbar-meta"><span id="connection-indicator" class="connection-dot" data-state="checking"></span><span id="connection-label" aria-live="polite">COMPROBANDO CONEXIÓN</span><span class="meta-divider"></span><span>NACIONAL · 001–1025</span></div>
+      </header>
+
+      <main id="inicio">
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-number">01</span> GUÍA DE CAMPO <span class="eyebrow-line"></span> <span>REGISTRO NACIONAL</span></p>
+            <h1 id="page-title">El mundo<br />Pokémon, <span>a tu alcance.</span></h1>
+            <p class="hero-description">Busca, compara y descubre los datos esenciales de cada Pokémon.</p>
+            <form id="search-form" class="search-form" role="search">
+              <label class="visually-hidden" for="pokemon-search">Buscar por nombre o número</label>
+              <span class="search-glass" aria-hidden="true"></span>
+              <input id="pokemon-search" name="pokemon" type="search" placeholder="Nombre o número, por ejemplo 384" autocomplete="off" />
+              <button class="search-submit" type="submit"><span>Buscar</span><span aria-hidden="true">↗</span></button>
+              <button class="search-clear" id="clear-search" type="button" aria-label="Limpiar búsqueda" title="Limpiar búsqueda">×</button>
+            </form>
+            <div class="hero-meta"><span>PRUEBA RÁPIDA</span><button type="button" data-search="rayquaza">Rayquaza</button><button type="button" data-search="pikachu">Pikachu</button><button type="button" data-search="25">N.º 25</button></div>
+          </div>
+          <figure class="hero-art" aria-label="Rayquaza, Pokémon legendario de tipo Dragón y Volador">
+            <span class="hero-art-label">LEYENDA · N.º 384</span>
+            <span class="orbital orbital-one" aria-hidden="true"></span>
+            <span class="orbital orbital-two" aria-hidden="true"></span>
+            <img id="hero-rayquaza" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/384.png" data-normal="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/384.png" data-shiny="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/384.png" alt="Ilustración oficial de Rayquaza" fetchpriority="high" />
+            <figcaption>RAYQUAZA <span>DRAGÓN / VOLADOR</span></figcaption>
+          </figure>
+        </section>
+
+        <section class="catalog" aria-labelledby="catalog-title">
+          <div class="catalog-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-number">02</span> EXPLORADOR</p>
+              <h2 id="catalog-title">Pokédex <span>Nacional</span></h2>
+            </div>
+            <p id="result-count" class="result-count" aria-live="polite">Preparando el archivo…</p>
+          </div>
+
+          <div class="catalog-toolbar">
+            <label class="filter-label" for="type-filter">FILTRAR POR TIPO</label>
+            <select id="type-filter" class="type-filter" aria-label="Filtrar Pokémon por tipo">
+              <option value="">Todos los tipos</option>
+            </select>
+            <button type="button" id="reset-filters" class="reset-button">Restablecer filtros</button>
+            <span class="toolbar-spacer"></span>
+            <span class="sort-note"><span class="sort-indicator"></span> ORDEN NACIONAL</span>
+          </div>
+
+          <div id="status" class="status-message" role="status" aria-live="polite" hidden></div>
+          <div id="pokemon-grid" class="pokemon-grid" aria-live="polite"></div>
+          <div id="loading" class="loading-state" role="status" aria-live="polite" hidden>
+            <span class="loading-mark" aria-hidden="true"></span>
+            <span id="loading-text">Consultando la Pokédex…</span>
+          </div>
+          <div id="empty-state" class="empty-state" hidden>
+            <span class="empty-mark" aria-hidden="true">?</span>
+            <h3>No encontramos coincidencias</h3>
+            <p>Prueba otro nombre, número o tipo.</p>
+          </div>
+          <div class="load-more-wrap"><button id="load-more" class="load-more" type="button" hidden>Cargar más Pokémon <span aria-hidden="true">↓</span></button></div>
+        </section>
+
+      </main>
+
+      <footer class="site-footer">
+        <span>ARCHIVO ESMERALDA <b>·</b> PROYECTO DE FANS NO OFICIAL<br />Pokémon y sus marcas pertenecen a sus respectivos titulares.</span>
+        <span>FUENTES: <a href="https://pokeapi.co/" target="_blank" rel="noreferrer">POKÉAPI</a> <b>·</b> <a href="https://github.com/pkmn/smogon" target="_blank" rel="noreferrer">SMOGON</a></span>
+      </footer>
+    </div>
+
+    <dialog id="detail-dialog" class="detail-dialog" aria-labelledby="detail-name">
+      <div class="detail-panel">
+        <button id="close-detail" class="detail-close" type="button" aria-label="Cerrar detalle" title="Cerrar detalle">×</button>
+        <div class="detail-header">
+          <p class="eyebrow"><span class="eyebrow-number">FICHA</span> <span id="detail-number">N.º 000</span></p>
+          <h2 id="detail-name"></h2>
+          <div id="detail-types" class="type-list"></div>
+        </div>
+        <div class="detail-body">
+          <div class="detail-portrait"><span class="portrait-ring" aria-hidden="true"></span><img id="detail-image" alt="" /></div>
+          <div class="detail-facts">
+            <div class="fact-row"><span>ALTURA</span><strong id="detail-height">—</strong></div>
+            <div class="fact-row"><span>PESO</span><strong id="detail-weight">—</strong></div>
+            <div class="fact-group"><span class="fact-label">HABILIDADES</span><div id="detail-abilities" class="ability-list"></div></div>
+            <div class="stats-block">
+              <div class="stats-heading"><span>ESTADÍSTICAS BASE</span><span>VALOR</span></div>
+              <div id="detail-stats" class="stats-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <div id="live-announcement" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

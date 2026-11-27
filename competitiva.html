@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07140F" />
+    <meta name="description" content="Consulta sets competitivos de Pokémon publicados por formato." />
+    <title>Pokédex competitiva | Archivo Esmeralda</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script src="./js/shared.js" defer></script>
+    <script src="./js/competitive.js" defer></script>
+  </head>
+  <body data-page="competitive">
+    <div class="sky-texture" aria-hidden="true"></div>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html" aria-label="Pokédex Esmeralda, inicio">
+          <img class="brand-rayquaza" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/384.png" data-rayquaza-normal="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/384.png" data-rayquaza-shiny="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/384.png" alt="" />
+          <span class="brand-copy"><strong>Pokédex Esmeralda</strong><span>ARCHIVO NACIONAL</span></span>
+        </a>
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a href="./index.html">Pokédex</a>
+          <a href="./competitiva.html" aria-current="page">Competitiva</a>
+          <a href="./tipos.html">Tipos</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" title="Cambiar a Rayquaza shiny"><span class="theme-toggle-icon" aria-hidden="true">◐</span><span id="theme-toggle-label" class="theme-toggle-label">RAYQUAZA NORMAL</span></button>
+        <div class="topbar-meta"><span id="connection-indicator" class="connection-dot" data-state="checking"></span><span id="connection-label" aria-live="polite">COMPROBANDO CONEXIÓN</span><span class="meta-divider"></span><span>NACIONAL · 001–1025</span></div>
+      </header>
+      <main class="page-main">
+        <section class="competitive-section" aria-labelledby="competitive-title">
+          <div class="competitive-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-number">01</span> LABORATORIO DE ESTRATEGIA</p>
+              <h1 id="competitive-title">Pokédex <span>competitiva</span></h1>
+              <p class="competitive-intro">Sets publicados por Smogon, consultados por formato. Solo mostramos datos presentes en su archivo.</p>
+            </div>
+            <a class="smogon-credit" href="https://github.com/pkmn/smogon" target="_blank" rel="noreferrer">DATOS COMPETITIVOS: SMOGON ↗</a>
+          </div>
+          <form id="competitive-search-form" class="competitive-toolbar" role="search">
+            <label class="competitive-field competitive-search-field"><span>POKÉMON</span><input id="competitive-search" type="search" placeholder="Nombre, por ejemplo Rayquaza" autocomplete="off" /></label>
+            <label class="competitive-field"><span>TIPO</span><select id="competitive-type" aria-label="Filtrar sets por tipo"><option value="">Todos</option></select></label>
+            <label class="competitive-field"><span>FORMATO</span><select id="competitive-format" aria-label="Formato competitivo">
+              <option value="gen9ubers">Gen 9 Ubers</option><option value="gen9ou">Gen 9 OU</option><option value="gen9uu">Gen 9 UU</option><option value="gen9ru">Gen 9 RU</option><option value="gen9nationaldex">Gen 9 National Dex</option><option value="gen9vgc2025">Gen 9 VGC 2025</option>
+            </select></label>
+            <button class="competitive-submit" type="submit">Consultar <span aria-hidden="true">↗</span></button>
+          </form>
+          <div id="competitive-status" class="competitive-status" role="status" aria-live="polite" hidden></div>
+          <div id="competitive-results" class="competitive-results" aria-label="Pokémon con sets en el formato"></div>
+          <section id="competitive-detail" class="competitive-detail" aria-label="Detalle del set competitivo" hidden>
+            <div class="competitive-detail-heading">
+              <div class="competitive-pokemon-heading"><div class="competitive-pokemon-art" aria-hidden="true"><img id="competitive-pokemon-image" alt="" /></div><div><p class="eyebrow"><span class="eyebrow-number">SET</span> <span id="competitive-format-label"></span></p><h2 id="competitive-pokemon-name"></h2></div></div>
+              <button id="copy-showdown" class="copy-showdown" type="button"><span aria-hidden="true">▣</span> COPIAR PARA SHOWDOWN</button>
+            </div>
+            <div id="set-tabs" class="set-tabs" role="tablist" aria-label="Sets competitivos"></div>
+            <div id="set-content" class="set-content" role="tabpanel" tabindex="0"></div>
+          </section>
+          <div id="competitive-empty" class="competitive-empty" hidden><h3>Sin set competitivo disponible</h3><p>El archivo de Smogon no tiene sets para este Pokémon en ese formato.</p></div>
+          <aside class="training-guide" aria-labelledby="training-title">
+            <div class="training-heading"><div><p class="eyebrow"><span class="eyebrow-number">GUÍA</span> ESCARLATA Y PÚRPURA</p><h2 id="training-title">Cómo entrenarlo</h2></div><span class="training-tag">GUÍA DEL JUEGO</span></div>
+            <div class="training-steps">
+              <div class="training-step"><span>01</span><p><strong>Naturaleza</strong>Las Mentas cambian los modificadores de estadísticas; la naturaleza original no cambia.</p></div>
+              <div class="training-step"><span>02</span><p><strong>EVs</strong>Usa vitaminas (10 EVs), plumas (1 EV) u objetos recios. Límite: 252 por estadística y 510 total.</p></div>
+              <div class="training-step"><span>03</span><p><strong>IVs</strong>Desde nivel 50, usa chapas con el NPC de Pueblo Hozkailu para el Entrenamiento Extremo.</p></div>
+              <div class="training-step"><span>04</span><p><strong>Habilidad</strong>Las Cápsulas cambian habilidades normales; el Parche desbloquea la habilidad oculta.</p></div>
+              <div class="training-step"><span>05</span><p><strong>Movimientos</strong>Aprende MT en la máquina o recupera movimientos desde el resumen del Pokémon.</p></div>
+              <div class="training-step"><span>06</span><p><strong>Teratipo</strong>Entrega 50 teralitos del tipo elegido en el restaurante El Tesoro de Medali.</p></div>
+            </div>
+          </aside>
+        </section>
+      </main>
+      <footer class="site-footer"><span>ARCHIVO ESMERALDA · PROYECTO DE FANS NO OFICIAL<br />Pokémon y sus marcas pertenecen a sus respectivos titulares.</span><span>FUENTES: <a href="https://pokeapi.co/" target="_blank" rel="noreferrer">POKÉAPI</a> · <a href="https://github.com/pkmn/smogon" target="_blank" rel="noreferrer">SMOGON</a></span></footer>
+    </div>
+    <div id="live-announcement" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

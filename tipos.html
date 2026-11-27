@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07140F" />
+    <meta name="description" content="Matriz oficial de efectividad de los 18 tipos Pokémon, consultada en PokéAPI." />
+    <title>Tabla de tipos | Archivo Esmeralda</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script src="./js/shared.js" defer></script>
+    <script src="./js/types.js" defer></script>
+  </head>
+  <body data-page="types">
+    <div class="sky-texture" aria-hidden="true"></div>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html" aria-label="Pokédex Esmeralda, inicio">
+          <img class="brand-rayquaza" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/384.png" data-rayquaza-normal="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/384.png" data-rayquaza-shiny="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/shiny/384.png" alt="" />
+          <span class="brand-copy"><strong>Pokédex Esmeralda</strong><span>ARCHIVO NACIONAL</span></span>
+        </a>
+        <nav class="site-nav" aria-label="Navegación principal">
+          <a href="./index.html">Pokédex</a>
+          <a href="./competitiva.html">Competitiva</a>
+          <a href="./tipos.html" aria-current="page">Tipos</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" title="Cambiar a Rayquaza shiny"><span class="theme-toggle-icon" aria-hidden="true">◐</span><span id="theme-toggle-label" class="theme-toggle-label">RAYQUAZA NORMAL</span></button>
+        <div class="topbar-meta"><span id="connection-indicator" class="connection-dot" data-state="checking"></span><span id="connection-label" aria-live="polite">COMPROBANDO CONEXIÓN</span><span class="meta-divider"></span><span>NACIONAL · 001–1025</span></div>
+      </header>
+      <main class="page-main">
+        <section class="type-page-section" aria-labelledby="types-title">
+          <div class="competitive-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-number">01</span> ARCHIVO DE COMBATE</p>
+              <h1 id="types-title">Tabla de <span>tipos</span></h1>
+              <p class="competitive-intro">Cada cruce procede de las relaciones de daño publicadas por PokéAPI.</p>
+            </div>
+            <a class="smogon-credit" href="https://pokeapi.co/" target="_blank" rel="noreferrer">FUENTE: POKÉAPI ↗</a>
+          </div>
+          <div class="type-legend" aria-label="Leyenda de multiplicadores">
+            <span class="multiplier-weak">×2 · eficaz</span><span class="multiplier-resist">×½ · poco eficaz</span><span class="multiplier-zero">×0 · inmune</span><span class="multiplier-neutral">×1 · normal</span>
+          </div>
+          <div id="type-status" class="competitive-status" role="status" aria-live="polite">Preparando la matriz…</div>
+          <div class="type-chart-scroll" tabindex="0" aria-label="Matriz desplazable de efectividad">
+            <div id="type-matrix" class="type-matrix"></div>
+          </div>
+          <section class="type-summary" aria-labelledby="type-summary-title">
+            <div class="competitive-heading">
+              <div><p class="eyebrow"><span class="eyebrow-number">02</span> DEFENSA</p><h2 id="type-summary-title">Debilidades y <span>resistencias</span></h2></div>
+            </div>
+            <form id="type-matchup-form" class="type-summary-toolbar">
+              <label class="competitive-field"><span>TIPO PRIMARIO</span><select id="defender-type-one" aria-label="Elegir primer tipo defensor"><option value="">Elige un tipo</option></select></label>
+              <label class="competitive-field"><span>TIPO SECUNDARIO (OPCIONAL)</span><select id="defender-type-two" aria-label="Elegir segundo tipo defensor"><option value="">Ninguno</option></select></label>
+              <button class="competitive-submit" type="submit">Calcular <span aria-hidden="true">↗</span></button>
+            </form>
+            <div id="type-matchup-summary" class="type-summary-results" aria-live="polite"></div>
+          </section>
+        </section>
+      </main>
+      <footer class="site-footer"><span>ARCHIVO ESMERALDA · PROYECTO DE FANS NO OFICIAL<br />Pokémon y sus marcas pertenecen a sus respectivos titulares.</span><span>DATOS E IMÁGENES: <a href="https://pokeapi.co/" target="_blank" rel="noreferrer">POKÉAPI</a></span></footer>
+    </div>
+  </body>
+</html>
